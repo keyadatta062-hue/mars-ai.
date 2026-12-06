@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08090e;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #292b35;background:#090a10;position:relative;z-index:2}
+.logo{font-size:25px;font-weight:bold;color:#ff6846;letter-spacing:2px}
+.status{font-size:11px;color:#aaa}
+.hero{text-align:center;position:relative;padding:35px 15px 20px;overflow:hidden;min-height:360px}
+.space{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#34305b 0%,transparent 2%),radial-gradient(circle at 80% 20%,#555 0%,transparent 1%),radial-gradient(circle at 60% 70%,#777 0%,transparent 1%),#090b17}
+.mars{width:205px;height:205px;margin:0 auto 18px;border-radius:50%;position:relative;z-index:1;background:
+radial-gradient(ellipse at 32% 28%,#ffb078 0%,#d65b35 20%,#9e321f 48%,#501b1c 75%,#171323 100%);
+box-shadow:inset -35px -15px 50px #080913, inset 10px 5px 22px #ffbd7b,0 0 45px #d94b2a88;
+animation:float 6s ease-in-out infinite}
+.mars:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(ellipse at 40% 40%,transparent 0 13px,#6f271d22 15px 17px,transparent 20px 29px);opacity:.7}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+.hero h1{position:relative;z-index:1;font-size:34px;margin:10px 0;color:white}
+.hero p{position:relative;z-index:1;color:#aaa;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:#10111a}
+.tab{border:1px solid #363746;background:#171824;color:#ddd;border-radius:9px;padding:12px 16px;white-space:nowrap;font-size:13px}
+.tab.active{background:#e94d31;color:white;border-color:#e94d31}
+main{padding:18px;max-width:750px;margin:auto}
+.panel{display:none;background:#12141e;border:1px solid #30313e;padding:19px;border-radius:16px}
+.panel.active{display:block}
+h2{font-size:21px;margin-top:0}
+label{display:block;color:#ccc;font-size:13px;margin:15px 0 8px}
+textarea,input,select{width:100%;padding:14px;background:#090b13;color:white;border:1px solid #383b4b;border-radius:9px;font-size:14px}
+textarea{height:110px;resize:vertical}
+button{cursor:pointer}
+.action{width:100%;padding:15px;background:linear-gradient(90deg,#f05a38,#a52c34);border:0;border-radius:9px;color:white;font-weight:bold;margin-top:17px;font-size:15px}
+.upload{border:1px dashed #656879;padding:22px;text-align:center;border-radius:10px;color:#aaa}
+.result{font-size:13px;color:#ffb08c;margin-top:14px;line-height:1.6}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.feature div{background:#151722;border:1px solid #292c39;border-radius:10px;padding:15px;font-size:13px;color:#ccc}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+small{color:#999}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🚀 MARS AI</div>
+<div class="status">● YOUR AI UNIVERSE</div>
+</header>
+
+<section class="hero">
+<div class="space"></div>
+<div class="mars"></div>
+<h1>WELCOME TO MARS AI</h1>
+<p>One universe. Unlimited creativity.</p>
+</section>
+
+<div class="tabs">
+<button class="tab active" onclick="show('video',this)">🎬 Text to Video</button>
+<button class="tab" onclick="show('image',this)">🖼 Image to Video</button>
+<button class="tab" onclick="show('chat',this)">🤖 AI Chat</button>
+<button class="tab" onclick="show('voice',this)">🎙 Voice AI</button>
+</div>
+
+<main>
+
+<section class="panel active" id="video">
+<h2>🎬 Text to Video</h2>
+<small>Create videos up to 60 seconds</small>
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="A cinematic view of Mars with astronauts exploring a mysterious planet..."></textarea>
+<label>Video duration</label>
+<select id="duration">
+<option>5 seconds</option>
+<option>10 seconds</option>
+<option>30 seconds</option>
+<option selected>60 seconds</option>
+</select>
+<label>Video style</label>
+<select>
+<option>Cinematic</option>
+<option>Realistic</option>
+<option>Anime</option>
+<option>3D Animation</option>
+<option>Fantasy</option>
+</select>
+<button class="action" onclick="generate('video')">GENERATE VIDEO ✨</button>
+<div class="result" id="videoResult">Your video workspace is ready. Connect a video-generation API to generate real videos.</div>
+</section>
+
+<section class="panel" id="image">
+<h2>🖼 Image to Video</h2>
+<p><small>Upload an image and describe its animation.</small></p>
+<label>Select your image</label>
+<div class="upload">
+<input type="file" id="photo" accept="image/*">
+</div>
+<img id="preview" style="display:none;width:100%;margin-top:15px;border-radius:10px">
+<label>Animation instructions</label>
+<textarea id="motion" placeholder="Make the camera slowly move forward. Add cinematic movement..."></textarea>
+<label>Duration</label>
+<select><option>5 seconds</option><option>10 seconds</option><option>30 seconds</option><option>60 seconds</option></select>
+<button class="action" onclick="generate('image')">ANIMATE IMAGE ✨</button>
+<div class="result" id="imageResult">Connect an image-to-video AI service to animate your image.</div>
+</section>
+
+<section class="panel" id="chat">
+<h2>🤖 MARS AI Assistant</h2>
+<p><small>Ask questions, learn, explore and create.</small></p>
+<label>Your question</label>
+<textarea id="question" placeholder="Ask me anything..."></textarea>
+<button class="action" onclick="generate('chat')">ASK MARS AI</button>
+<div class="result" id="chatResult">AI chat service connection required.</div>
+</section>
+
+<section class="panel" id="voice">
+<h2>🎙 AI Voice Studio</h2>
+<p><small>Create voiceovers for your videos.</small></p>
+<label>Enter your script</label>
+<textarea id="script" placeholder="Enter the text you want to convert into speech..."></textarea>
+<label>Voice type</label>
+<select id="voiceType">
+<option>Natural voice</option>
+<option>Male voice</option>
+<option>Female voice</option>
+<option>Deep narrator</option>
+<option>Energetic narrator</option>
+</select>
+<button class="action" onclick="speak()">PREVIEW VOICE 🔊</button>
+<div class="result" id="voiceResult">This preview uses your browser's available speech engine. AI voice services can be connected later.</div>
+</section>
+
+<div class="feature">
+<div>🎬<br><b>Video Creation</b><br><small>Text to video</small></div>
+<div>🖼<br><b>Image Animation</b><br><small>Bring images alive</small></div>
+<div>🤖<br><b>AI Assistant</b><br><small>Ask anything</small></div>
+<div>🎙<br><b>Voice Studio</b><br><small>Voice previews</small></div>
+</div>
+</main>
+
+<footer>
+MARS AI © 2026<br>Explore beyond imagination.
+</footer>
+
+<script>
+function show(id,button){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+}
+function generate(type){
+let messages={
+video:"Video generation is not connected yet. Add a video AI API to enable real generation.",
+image:"Image animation is not connected yet. Add an image-to-video API to enable generation.",
+chat:"AI chat is not connected yet. Add an AI model API to receive real answers."
+};
+let el=document.getElementById(type+"Result");
+if(type==="video"&&!document.getElementById("prompt").value.trim()){el.innerText="Please describe your video first.";return;}
+if(type==="chat"&&!document.getElementById("question").value.trim()){el.innerText="Please enter a question.";return;}
+if(type==="image"&&!document.getElementById("photo").files.length){el.innerText="Please select an image first.";return;}
+el.innerText=messages[type];
+}
+document.getElementById("photo").addEventListener("change",function(){
+if(this.files[0]){
+let img=document.getElementById("preview");
+img.src=URL.createObjectURL(this.files[0]);
+img.style.display="block";
+}
+});
+function speak(){
+let text=document.getElementById("script").value;
+if(!text.trim()){document.getElementById("voiceResult").innerText="Enter a script first.";return;}
+if(!("speechSynthesis" in window)){document.getElementById("voiceResult").innerText="Speech preview is not supported in this browser.";return;}
+let u=new SpeechSynthesisUtterance(text);
+u.rate=1;
+u.pitch=1;
+speechSynthesis.cancel();
+speechSynthesis.speak(u);
+document.getElementById("voiceResult").innerText="Playing browser voice preview. This is not an AI voice clone.";
+}
+</script>
+</body>
+</html>
